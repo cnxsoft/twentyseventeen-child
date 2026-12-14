@@ -326,4 +326,8 @@ add_filter('preprocess_comment', function ($commentdata) {
     }
     return $commentdata;
 });
+
+// Remove ?p= from HTML since we perform a managed challenge (CloudFlare) on these
+remove_action('wp_head', 'wp_shortlink_wp_head', 10);
+remove_action('template_redirect', 'wp_shortlink_header', 11);
 ?>
