@@ -61,8 +61,8 @@ get_header(); ?>
 					        }
 				                $countpost++;
 					} else {
-			  	            	STATIC $countpost = 0; /* JLA */
-			  	    	        switch ($countpost){
+			  	            	STATIC $countpostmobile = 0; /* JLA */
+			  	    	        switch ($countpostmobile){
 			  	      	       	case 1: 
 							echo adrotate_group(28);
 							echo '<hr class="group-separator">';
@@ -73,7 +73,7 @@ get_header(); ?>
 		                 			break;
 					        default:
 					        }
-				                $countpost++;
+				                $countpostmobile++;
 					}
 				endwhile;
 				
