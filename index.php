@@ -60,6 +60,20 @@ get_header(); ?>
 					        default:
 					        }
 				                $countpost++;
+					} else {
+			  	            	STATIC $countpost = 0; /* JLA */
+			  	    	        switch ($countpost){
+			  	      	       	case 1: 
+							echo adrotate_group(28);
+							echo '<hr class="group-separator">';
+						        break;
+		              			case 5: 
+							echo adrotate_group(29);
+							echo '<hr class="group-separator">';
+		                 			break;
+					        default:
+					        }
+				                $countpost++;
 					}
 				endwhile;
 				
