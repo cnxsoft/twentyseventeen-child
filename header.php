@@ -99,13 +99,13 @@
 <!-- Change the ad setting link. We usually recomend putting them in the footer of your website -->
 <!-- Change Consent Option FundingChoices script -->
 <script>
-   const privacyOptOutLink = document.getElementById("fluid-privacy-opt-out-link");
 window.googlefc = window.googlefc || { callbackQueue: [] };
 window.googlefc.ccpa = window.googlefc.ccpa || {};
 window.googlefc.ccpa.overrideDnsLink = true;
 window.googlefc.callbackQueue.push(
   {
     "CONSENT_API_READY": () => {
+      const privacyOptOutLink = document.getElementById("fluid-privacy-opt-out-link");
       if (!privacyOptOutLink) {
         return;
       }
@@ -121,6 +121,7 @@ window.googlefc.callbackQueue.push(
 window.googlefc.callbackQueue.push(
   {
     "INITIAL_CCPA_DATA_READY": () => {
+      const privacyOptOutLink = document.getElementById("fluid-privacy-opt-out-link");
       if (!privacyOptOutLink) {
         return;
       }
