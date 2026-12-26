@@ -97,9 +97,7 @@
   );
 </script>
 <!-- Change the ad setting link. We usually recomend putting them in the footer of your website -->
-<!-- Change Consent Option FundingChoices -->
-<div id="fluid-privacy-opt-out-link" onmouseover="this.style.color='rgb(25, 103, 210)'; this.style.cursor='pointer'"
-  onmouseout="this.style.color='#CCCCCC'; this.style.cursor='auto'"></div>
+<!-- Change Consent Option FundingChoices script -->
 <script>
    const privacyOptOutLink = document.getElementById("fluid-privacy-opt-out-link");
 window.googlefc = window.googlefc || { callbackQueue: [] };
