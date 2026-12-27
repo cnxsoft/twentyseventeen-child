@@ -330,4 +330,20 @@ add_filter('preprocess_comment', function ($commentdata) {
 // Remove ?p= from HTML since we perform a managed challenge (CloudFlare) on these
 remove_action('wp_head', 'wp_shortlink_wp_head', 10);
 remove_action('template_redirect', 'wp_shortlink_header', 11);
+
+// Prevent saving posts with ChatGPT UTM code
+add_filter('rest_pre_insert_post', function ($post, $request) {
+    if (is_wp_error($post)) return $post;
+
+    $old = !empty($post->ID) ? get_post($post->ID) : null;
+    $content = $post->post_content ?? ($old->post_content ?? '');
+
+    if (stripos($content, 'utm_source=chatgpt.com') !== false) {
+        return new WP_Error('chatgpt_link',
+            'Not saved. Remove "utm_source=chatgpt.com" from your links.',
+            ['status' => 400]);
+    }
+    return $post;
+}, 20, 2);
+
 ?>
