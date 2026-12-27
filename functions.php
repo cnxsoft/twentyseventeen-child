@@ -332,18 +332,37 @@ remove_action('wp_head', 'wp_shortlink_wp_head', 10);
 remove_action('template_redirect', 'wp_shortlink_header', 11);
 
 // Prevent saving posts with ChatGPT UTM code
-add_filter('rest_pre_insert_post', function ($post, $request) {
-    if (is_wp_error($post)) return $post;
-
-    $old = !empty($post->ID) ? get_post($post->ID) : null;
-    $content = $post->post_content ?? ($old->post_content ?? '');
-
-    if (stripos($content, 'utm_source=chatgpt.com') !== false) {
-        return new WP_Error('chatgpt_link',
-            'Not saved. Remove "utm_source=chatgpt.com" from your links.',
-            ['status' => 400]);
+add_filter('wp_insert_post_data', function ($data) {
+    // Only act on saves from the Classic Editor screen
+    if (($_POST['action'] ?? '') !== 'editpost' || $data['post_type'] !== 'post'
+        || $data['post_status'] === 'inherit') {
+        return $data;
     }
-    return $post;
-}, 20, 2);
 
+    $forbidden = ['badword', 'another phrase']; // your list
+
+    $raw = wp_unslash($data['post_title'] . ' ' . $data['post_content'] . ' ' . $data['post_excerpt']);
+    $errors = [];
+
+    // Links: blocked for everyone
+    if (stripos($raw, 'utm_source=chatgpt.com') !== false) {
+        $errors[] = 'utm_source=chatgpt.com';
+    }
+
+    // Words: editors and admins are exempt
+    if (!current_user_can('edit_others_posts')) {
+        $text = wp_strip_all_tags($raw);
+        foreach ($forbidden as $word) {
+            if (preg_match('/\b' . preg_quote($word, '/') . '\b/iu', $text)) {
+                $errors[] = $word;
+            }
+        }
+    }
+
+    if ($errors) {
+        wp_die('Not saved. Please remove: ' . esc_html(implode(', ', $errors)),
+            'Save blocked', ['response' => 400, 'back_link' => true]);
+    }
+    return $data;
+}, 10, 1);
 ?>
